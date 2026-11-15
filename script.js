@@ -76,7 +76,13 @@
             earlyStatus.textContent = "You're on the list — we'll email you when UlamHub is live.";
             earlyStatus.classList.add("is-success");
           } else {
-            throw new Error("Something went wrong — please try again.");
+            return response.json().catch(function () { return null; }).then(function (data) {
+              var message =
+                data && Array.isArray(data.errors) && data.errors.length
+                  ? data.errors.map(function (err) { return err.message; }).join(", ")
+                  : "Something went wrong — please try again.";
+              throw new Error(message);
+            });
           }
         })
         .catch(function (err) {
