@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening UlamHub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  .confirm-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .confirm-card { max-width: 420px; width: 100%; background: var(--white); border-radius: var(--r-xxl); padding: 48px 36px; text-align: center; box-shadow: 0 20px 50px rgba(35,51,28,0.12); }
+  .confirm-logo { width: 88px; height: 88px; border-radius: var(--r-lg); margin: 0 auto 22px; display: block; }
+  .confirm-card h1 { font-size: 24px; margin-bottom: 12px; }
+  .confirm-card p { font-size: 15px; color: var(--sage-text); line-height: 1.6; margin-bottom: 28px; }
+</style>
+</head>
+<body style="background: var(--cream);">
+
+<main class="confirm-wrap">
+  <div class="confirm-card">
+    <img class="confirm-logo" src="../../assets/icons/email-logo.png" alt="" width="88" height="88">
+    <h1>Signing you in</h1>
+    <p>Opening UlamHub. If nothing happens, tap the button below.</p>
+    <a class="btn btn-primary" id="openApp" href="#">Open UlamHub</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  // Google sends people back here (not straight to the app) because Chrome on
+  // Android often blocks a server redirect to a custom app link. Forward the
+  // sign-in code to the app from this page instead; the button is the
+  // fallback, since a real tap is always allowed to open an app.
+  var rest = window.location.search + window.location.hash;
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var target = isAndroid
+    ? "intent://auth/callback" + window.location.search + "#Intent;scheme=ulamhub;package=com.ulamhub.ulamhub;end"
+    : "ulamhub://auth/callback" + rest;
+  document.getElementById("openApp").setAttribute("href", target);
+  window.location.replace(target);
+})();
+</script>
+
+</body>
+</html>
