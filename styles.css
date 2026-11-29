@@ -943,3 +943,111 @@ section { position: relative; }
   .contact-row { grid-template-columns: 1fr; gap: 0; }
   .contact-form { padding: 24px 20px; }
 }
+
+/* ---------- Tutorials page ---------- */
+.tut-hero { padding: 72px 0 24px; text-align: center; }
+.tut-hero h1 { font-size: clamp(34px, 4.8vw, 54px); line-height: 1.15; margin: 18px auto 16px; max-width: 16ch; text-wrap: balance; }
+.tut-hero p { max-width: 58ch; margin: 0 auto; color: var(--sage-text); font-size: 17px; line-height: 1.6; }
+.tut-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
+.tut-jump a {
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tut-jump a:hover { background: var(--mint); border-color: transparent; }
+.tut-jump a:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
+
+.tut-section { padding: 72px 0; }
+.tut-section .section-head { margin-bottom: 40px; }
+.tut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.tut-card {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xxl);
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(35,51,28,0.06);
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+.tut-card .phone { flex-shrink: 0; }
+.tut-body { min-width: 0; flex: 1; }
+.tut-body h3 { font-size: 22px; line-height: 1.25; margin: 12px 0 6px; text-wrap: balance; }
+.tut-lede { color: var(--ink-soft); font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
+.tut-tag {
+  display: inline-block;
+  background: var(--mint);
+  color: var(--mint-text);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+}
+.tut-tag.is-premium { background: var(--gold-bg); color: var(--gold-text); }
+.tut-steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 10px; padding: 0; margin: 0; }
+.tut-steps li { counter-increment: step; position: relative; padding-left: 34px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.tut-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--mint-text);
+  font-weight: 800;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tut-placeholder { position: relative; width: 100%; height: 100%; background: var(--cream); }
+.tut-placeholder img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.tut-placeholder::after { content: ""; position: absolute; inset: 0; background: rgba(23,48,45,0.34); }
+.tut-soon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  background: rgba(23,48,45,0.86);
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 15px;
+  border-radius: var(--r-pill);
+}
+
+@media (max-width: 1040px) {
+  .tut-grid { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
+  .tut-section .section-head { max-width: 640px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 560px) {
+  .tut-section { padding: 48px 0; }
+  .tut-card { flex-direction: column; align-items: center; padding: 22px; }
+  .tut-body { width: 100%; }
+}
+
+/* Combined tutorials: a wide card with the steps grouped by method */
+.tut-card-wide { grid-column: 1 / -1; }
+.tut-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 4px; }
+.tut-group h4 { font-family: var(--font-body); font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
+.tut-note { margin-top: 28px; padding: 16px 18px; background: var(--gold-bg); border-radius: var(--r-md); color: var(--gold-text); font-size: 14px; line-height: 1.55; }
+.tut-note strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14.5px; }
+@media (max-width: 1040px) {
+  .tut-groups { grid-template-columns: 1fr; }
+}

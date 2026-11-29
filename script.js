@@ -146,6 +146,14 @@
   // plays once on click (not an autoplay loop), and resets to the poster so
   // re-clicking plays again from the start rather than leaving native controls up.
   var videoPlayers = document.querySelectorAll("[data-video-player]");
+
+  // Back to the poster-and-play-button state, same as when a video ends.
+  function resetPlayer(wrap, video) {
+    wrap.classList.remove("is-playing");
+    video.controls = false;
+    video.currentTime = 0;
+  }
+
   videoPlayers.forEach(function (wrap) {
     var video = wrap.querySelector("video");
     var playBtn = wrap.querySelector(".phone-video-play");
@@ -157,9 +165,18 @@
       video.play();
     });
     video.addEventListener("ended", function () {
-      wrap.classList.remove("is-playing");
-      video.controls = false;
-      video.currentTime = 0;
+      resetPlayer(wrap, video);
+    });
+    // Only one video plays at a time: starting this one (by the button or the
+    // native controls) stops and resets every other.
+    video.addEventListener("play", function () {
+      videoPlayers.forEach(function (otherWrap) {
+        var other = otherWrap.querySelector("video");
+        if (other && other !== video && !other.paused) {
+          other.pause();
+          resetPlayer(otherWrap, other);
+        }
+      });
     });
   });
 })();
