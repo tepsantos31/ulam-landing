@@ -343,6 +343,37 @@ section { position: relative; }
 .phone-video-play:hover { background: rgba(23,48,45,0.28); }
 .phone-video.is-playing .phone-video-play { opacity: 0; pointer-events: none; }
 
+/* Static phone screen that links to the matching walkthrough on the How It Works page */
+.phone-link { position: relative; display: block; width: 100%; height: 100%; color: var(--white); }
+.phone-link img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: var(--cream); }
+.phone-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(23,48,45,0.5), rgba(23,48,45,0) 38%);
+  transition: opacity 0.2s ease;
+}
+.phone-link-label {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(23,48,45,0.86);
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+.phone-link:hover .phone-link-label, .phone-link:focus-visible .phone-link-label { background: var(--teal-dark); }
+.phone-link:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+
 /* ---------- Hero ---------- */
 .hero {
   padding: 56px 0 110px;
