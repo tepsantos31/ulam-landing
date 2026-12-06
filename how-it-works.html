@@ -144,9 +144,13 @@
         <article class="tut-card tut-card-wide reveal" id="add-recipe">
           <div class="phone phone-sm">
             <div class="phone-screen">
-              <div class="tut-placeholder">
-                <img src="assets/screenshots/add-recipe.jpg" alt="" loading="lazy" width="210" height="455">
-                <span class="tut-soon"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Video coming soon</span>
+              <div class="phone-video" data-video-player>
+                <video playsinline preload="none" poster="assets/videos/tutorials/add-recipe-poster.jpg" aria-label="Screen recording: Add a recipe">
+                  <source src="assets/videos/tutorials/add-recipe.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="phone-video-play" aria-label="Play video">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
+                </button>
               </div>
             </div>
           </div>
